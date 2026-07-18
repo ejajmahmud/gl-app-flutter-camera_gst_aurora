@@ -1,0 +1,24 @@
+name: camera_gst_aurora
+description: A Flutter plugin for getting information about and controlling the
+  camera on Aurora OS with Gstreamer. Supports previewing the camera feed, capturing images, capturing video,
+  and streaming image buffers to dart.
+version: 0.1.0
+homepage: https://gitlab.com/alexsherkhan/camera_gst_aurora
+repository: https://gitlab.com/alexsherkhan/camera_gst_aurora
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera_platform_interface: ^2.5.0
+
+flutter:
+  plugin:
+    implements: camera
+    platforms:
+      aurora:
+        pluginClass: CameraGstAuroraPlugin
+        dartPluginClass: AuroraCameraGst

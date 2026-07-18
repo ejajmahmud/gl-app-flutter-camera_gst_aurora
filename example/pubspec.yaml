@@ -1,0 +1,37 @@
+name: camera_example
+description: Demonstrates how to use the camera plugin.
+publish_to: none
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  camera: ^0.10.5+3
+  camera_gst_aurora:
+    path: ../
+  flutter:
+    sdk: flutter
+  path_provider_aurora:
+    git:
+      url: https://gitlab.com/omprussia/flutter/flutter-plugins.git
+      ref: master
+      path: packages/path_provider/path_provider_aurora
+  video_player: ^2.4.7
+  video_player_aurora:
+    git:
+      url: https://gitlab.com/alexsherkhan/video_player_aurora
+      path: ./
+      ref: main
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
