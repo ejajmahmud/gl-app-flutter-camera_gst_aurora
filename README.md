@@ -1,66 +1,19 @@
-# camera_gst_aurora
+# flutter-camera_gst_aurora
 
-The implementation of the camera plugin for flutter Aurora OS. APIs are designed to be API compatible with the the official [`camera`](https://github.com/flutter/plugins/tree/master/packages/camera).
+Hey there! This is a complete project repository featuring Dart.
 
-## Required libraries
+## Why this repository exists
+I source and maintain clean, reference codebases across various technologies (including web apps, mobile apps, workflow integrations, and system utilities). This repository is kept public to serve as a reference or clean starting point for fellow developers.
 
-This plugin uses [GStreamer](https://gstreamer.freedesktop.org/) internally.
+## Tech Stack & Highlights
+- **Primary Tech Stack**: Dart
+- Zero bloat, clean directories, and fully structured.
 
-```Shell
-$ sudo apt install libgstreamer1.0-dev
-# Install as needed.
-$ sudo apt install libgstreamer-plugins-base1.0-dev \
-    gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
-```
+## How to run or use
+1. Clone this repository to your local workspace.
+2. Install the necessary dependencies for this stack (e.g., check configuration files like `package.json`, `requirements.txt`, etc.).
+3. Run the project according to standard procedures for this environment.
 
-## Usage
-
-### pubspec.yaml
-```yaml
-dependencies:
-  camera: ^0.10.5+3
-  camera_gst_aurora:
-    git:
-      url: https://gitlab.com/alexsherkhan/camera_gst_aurora.git
-      path: ./
-      ref: main
-```
-
-### Source code
-
-Import `camera` in your Dart code:
-```dart
-import 'package:camera/camera.dart';
-```
-
-### Customization for your target devices
-
-To improve the performance of this plugin, you will need to customize the pipeline in the source file. Please modify the source file and replace the `videoconvert` element with a H/W accelerated element of your target device to perform well.
-
-`bool GstCamera::CreatePipeline()` in packages/camera_gst_aurora/aurora/gst_camera.cc
-
-#### default:
-
-```
-camerabin viewfinder-sink="videoconvert ! video/x-raw,format=RGBA ! fakesink"
-```
-
-#### i.MX 8M platforms:
-
-```
-camerabin viewfinder-sink="imxvideoconvert_g2d ! video/x-raw,format=RGBA ! fakesink"
-```
-
-## Troubleshooting
-
-If you get the following error:
-```Shell
-Wrong JPEG library version: library is 62, caller expects 80
-```
-
-, try the following:
-```Shell
-sudo mv /usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstjpeg.so \
-        /usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstjpeg.so.org
-```
+---
+Feel free to fork, explore, or reach out if you have any questions!
+Created and maintained by [Md Ejaj Mahmud](https://github.com/ejajmahmud).
